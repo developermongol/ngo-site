@@ -1,0 +1,10 @@
+<div class="column is-one-third-desktop is-half-tablet">
+  <article class="card tile">
+    <div class="card-image"><img src="<%= c.cover || '/img/cover-laptop.svg' %>" alt="" loading="lazy"></div>
+    <div class="card-content">
+      <h3 class="title is-4"><a href="/courses/<%= c.slug %>"><%= c.title %></a></h3>
+      <p><%= c.summary %></p>
+      <p class="meta"><%= c.level %>, <%= c.lessons %> хичээл, <%= c.minutes %> минут</p>
+    </div>
+  </article>
+</div>

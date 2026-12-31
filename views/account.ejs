@@ -1,0 +1,16 @@
+<%- include('partials/top') %>
+<section class="band mist"><div class="container form-box">
+  <h1 class="title is-2">Бүртгэлийн тохиргоо</h1>
+  <% if (error) { %><p class="notification is-danger" role="alert"><%= error %></p><% } %>
+  <% if (ok) { %><p class="notification is-success" role="status"><%= ok %></p><% } %>
+  <form class="box" method="post" action="/account/name">
+    <div class="field"><label class="label" for="name">Овог, нэр</label><input class="input" id="name" name="name" value="<%= user.name %>" maxlength="100" required></div>
+    <button class="button is-link">Нэрээ хадгалах</button>
+  </form>
+  <form class="box" method="post" action="/account/password">
+    <div class="field"><label class="label" for="current">Одоогийн нууц үг</label><input class="input" id="current" type="password" name="current" autocomplete="current-password" required></div>
+    <div class="field"><label class="label" for="password">Шинэ нууц үг</label><input class="input" id="password" type="password" name="password" autocomplete="new-password" minlength="8" required></div>
+    <button class="button is-link">Нууц үг солих</button>
+  </form>
+</div></section>
+<%- include('partials/bottom') %>

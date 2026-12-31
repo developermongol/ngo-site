@@ -1,0 +1,27 @@
+{
+  "name": "ngo-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ТББ-ын вэбсайт: видео, блог, зайн сургалт",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "setup": "node --disable-warning=ExperimentalWarning scripts/setup.js",
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch src/server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/geologica": "^6.0.2",
+    "@fontsource-variable/golos-text": "^6.0.1",
+    "bulma": "^1.0.4",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "helmet": "^9.0.0",
+    "marked": "^18.4.5",
+    "multer": "^2.5.0",
+    "sanitize-html": "^2.19.0"
+  }
+}

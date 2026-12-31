@@ -1,0 +1,10 @@
+<%- include('../partials/admin-top') %>
+<h1 class="title is-2">Зурвас</h1>
+<% for (const m of items) { %>
+<article class="comment"><p><b><%= m.name %></b> <a href="mailto:<%= m.email %>"><%= m.email %></a> <span class="meta"><%= fmtDate(m.created_at) %></span> <span class="tag <%= m.handled ? 'is-success' : 'is-warning' %>"><%= m.handled ? 'Хариулсан' : 'Шинэ' %></span></p>
+<p class="desc"><%= m.body %></p>
+<div class="buttons are-small"><form method="post" action="/admin/messages/<%= m.id %>/toggle"><button class="button"><%= m.handled ? 'Шинэ болгох' : 'Хариулсан гэж тэмдэглэх' %></button></form>
+<form method="post" action="/admin/messages/<%= m.id %>/delete" data-confirm="Зурвасыг устгах уу?"><button class="button is-danger is-outlined">Устгах</button></form></div></article>
+<% } %>
+<% if (!items.length) { %><p>Зурвас ирээгүй байна.</p><% } %>
+<%- include('../partials/admin-bottom') %>

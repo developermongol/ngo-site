@@ -1,0 +1,12 @@
+<%- include('partials/top') %>
+<section class="band mist"><div class="container form-box"><form class="box" method="post" action="/login">
+  <h1 class="title is-3">Нэвтрэх</h1>
+  <% if (error) { %><p class="notification is-danger" role="alert"><%= error %></p><% } %>
+  <input type="hidden" name="next" value="<%= next %>">
+  <div class="field"><label class="label" for="email">Имэйл</label><input class="input" id="email" type="email" name="email" value="<%= v.email %>" autocomplete="email" required></div>
+  <div class="field"><label class="label" for="password">Нууц үг</label><input class="input" id="password" type="password" name="password" autocomplete="current-password" required></div>
+  <button class="button is-primary is-fullwidth">Нэвтрэх</button>
+  <p>Бүртгэлгүй юу? <a href="/register?next=<%= encodeURIComponent(next) %>">Бүртгүүлэх</a></p>
+  <p class="meta">Нууц үгээ мартсан бол <a href="/contact">бидэнтэй холбогдоно уу</a>.</p>
+</form></div></section>
+<%- include('partials/bottom') %>

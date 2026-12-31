@@ -1,0 +1,15 @@
+<%- include('../partials/admin-top') %>
+<h1 class="title is-2">Тойм</h1>
+<div class="stats"><% for (const [label, n, href] of stats) { %><a href="<%= href %>"><b><%= n %></b><%= label %></a><% } %></div>
+<h2 class="title is-4">Сургалтын явц</h2>
+<div class="table-container"><table class="table is-fullwidth">
+  <thead><tr><th>Сургалт</th><th>Элссэн</th><th>Төгссөн</th></tr></thead>
+  <tbody><% for (const c of courses) { %><tr><td><a href="/admin/courses/<%= c.id %>"><%= c.title %></a></td><td><%= c.enrolled %></td><td><%= c.completed %></td></tr><% } %></tbody>
+</table></div>
+<h2 class="title is-4">Суралцагчдын сүүлийн асуултууд</h2>
+<% for (const m of comments) { %>
+<article class="comment"><p><b><%= m.name %></b> <span class="meta"><%= m.lesson %>, <%= fmtDate(m.created_at) %></span></p><p class="desc"><%= m.body %></p>
+<a href="/learn/<%= m.slug %>/<%= m.lesson_id %>#questions">Хариулах</a></article>
+<% } %>
+<% if (!comments.length) { %><p>Асуулт ирээгүй байна.</p><% } %>
+<%- include('../partials/admin-bottom') %>

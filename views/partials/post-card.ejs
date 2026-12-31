@@ -1,0 +1,10 @@
+<div class="column is-one-third-desktop is-half-tablet">
+  <article class="card tile">
+    <div class="card-image"><img src="<%= p.cover || '/img/cover-document.svg' %>" alt="" loading="lazy"></div>
+    <div class="card-content">
+      <h3 class="title is-5"><a href="/blog/<%= p.slug %>"><%= p.title %></a></h3>
+      <p><%= p.excerpt %></p>
+      <p class="meta"><%= p.category %>, <%= fmtDate(p.created_at) %></p>
+    </div>
+  </article>
+</div>

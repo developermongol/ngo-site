@@ -1,0 +1,14 @@
+<%- include('../partials/admin-top') %>
+<h1 class="title is-2">Тохиргоо</h1>
+<% if (saved) { %><p class="notification is-success" role="status">Хадгаллаа.</p><% } %>
+<% if (errors.length) { %><div class="notification is-danger" role="alert"><% for (const e of errors) { %><p><%= e %></p><% } %></div><% } %>
+<form class="box" method="post" action="/admin/settings">
+  <% for (const [k, label, help] of [['org_name', 'Байгууллагын нэр'], ['tagline', 'Уриа', 'Нүүр хуудасны том гарчиг'], ['intro', 'Танилцуулга', 'Нүүр хуудасны гарчгийн доорх 1-2 өгүүлбэр'], ['about', 'Бидний тухай', 'Markdown хэрэглэж болно'], ['email', 'Имэйл'], ['phone', 'Утас'], ['address', 'Хаяг'], ['facebook', 'Facebook хаяг'], ['youtube', 'YouTube сувгийн хаяг'], ['notice', 'Хөлийн тэмдэглэл', 'Жишээ агуулгыг сольсныхоо дараа хоосон болгоорой']]) { %>
+  <div class="field"><label class="label" for="<%= k %>"><%= label %></label>
+    <% if (k === 'about' || k === 'intro') { %><textarea class="textarea" id="<%= k %>" name="<%= k %>" rows="<%= k === 'about' ? 12 : 3 %>"><%= v[k] %></textarea>
+    <% } else { %><input class="input" id="<%= k %>" name="<%= k %>" value="<%= v[k] %>"><% } %>
+    <% if (help) { %><p class="help"><%= help %></p><% } %></div>
+  <% } %>
+  <button class="button is-primary is-medium">Хадгалах</button>
+</form>
+<%- include('../partials/admin-bottom') %>

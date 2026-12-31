@@ -1,0 +1,72 @@
+<%- include('partials/top') %>
+<section class="hero-scene">
+  <div class="container">
+    <div class="hero-text">
+      <h1><%= site.tagline || site.org_name %></h1>
+      <p><%= site.intro %></p>
+      <div class="buttons">
+        <a class="button is-primary is-medium" href="/courses">Сургалт сонгох</a>
+        <a class="button is-medium is-ghosted" href="/videos">Видео үзэх</a>
+      </div>
+    </div>
+  </div>
+  <%- include('partials/scene') %>
+</section>
+
+<% if (live) { %>
+<section class="band live">
+  <div class="container live-row">
+    <div>
+      <h2 class="title is-4">Дараагийн шууд хичээл: <%= live.title %></h2>
+      <p><%= fmtDateTime(live.starts_at) %>, <%= live.minutes %> минут. «<%= live.course %>» сургалтад элссэн бол нэгдэх холбоос нээгдэнэ.</p>
+    </div>
+    <a class="button is-white is-medium" href="/courses/<%= live.slug %>">Сургалтыг үзэх</a>
+  </div>
+</section>
+<% } %>
+
+<section class="band">
+  <div class="container">
+    <div class="head"><h2 class="title is-2">Зайн сургалт</h2><a href="/courses">Бүх сургалт</a></div>
+    <div class="columns is-multiline"><% for (const c of courses) { %><%- include('partials/course-card', { c }) %><% } %></div>
+    <% if (!courses.length) { %><p>Удахгүй шинэ сургалт нэмэгдэнэ.</p><% } %>
+    <ol class="steps">
+      <li><b>Элсэх</b>Бүртгүүлээд сургалтаа сонгоно.</li>
+      <li><b>Үзэх</b>Видео хичээлээ өөрт тохирох цагтаа үзэж, асуултаа бичнэ.</li>
+      <li><b>Шалгуулах</b>Төгсгөлд нь богино шалгалт өгнө.</li>
+      <li><b>Гэрчилгээ авах</b>Дугаартай цахим гэрчилгээгээ хэвлэнэ.</li>
+    </ol>
+  </div>
+</section>
+
+<% if (videos.length) { const [lead, ...rest] = videos; %>
+<section class="band deep">
+  <div class="container">
+    <div class="head"><h2 class="title is-2">Видео</h2><a href="/videos">Бүх видео</a></div>
+    <div class="columns is-variable is-6">
+      <div class="column is-7">
+        <%- include('partials/player', { src: lead.video, poster: lead.cover, name: lead.title }) %>
+        <h3 class="title is-4"><a href="/videos/<%= lead.slug %>"><%= lead.title %></a></h3>
+      </div>
+      <div class="column">
+        <% for (const v of rest) { %>
+        <article class="row-item">
+          <div class="play"><img src="<%= v.cover || '/img/cover-laptop.svg' %>" alt="" loading="lazy"></div>
+          <div><h3><a href="/videos/<%= v.slug %>"><%= v.title %></a></h3><p class="meta"><%= [v.category, v.duration].filter(Boolean).join(', ') %></p></div>
+        </article>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<% if (posts.length) { %>
+<section class="band">
+  <div class="container">
+    <div class="head"><h2 class="title is-2">Блог</h2><a href="/blog">Бүх нийтлэл</a></div>
+    <div class="columns is-multiline"><% for (const p of posts) { %><%- include('partials/post-card', { p }) %><% } %></div>
+  </div>
+</section>
+<% } %>
+<%- include('partials/bottom') %>

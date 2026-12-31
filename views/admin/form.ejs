@@ -1,0 +1,48 @@
+<%- include('../partials/admin-top') %>
+<nav class="breadcrumb" aria-label="Зам"><ul>
+  <li><a href="/admin/<%= course ? 'courses' : def.name %>"><%= course ? 'Сургалт' : def.title %></a></li>
+  <% if (course) { %><li><a href="/admin/courses/<%= course.id %>"><%= course.title %></a></li><% } %>
+</ul></nav>
+<div class="head"><h1 class="title is-2"><%= title %></h1><% if (id && def.view) { %><a href="<%= def.view + v.slug %>">Сайтад үзэх</a><% } %></div>
+<% if (saved) { %><p class="notification is-success" role="status">Хадгаллаа.</p><% } %>
+<% if (errors.length) { %><div class="notification is-danger" role="alert"><% for (const e of errors) { %><p><%= e %></p><% } %></div><% } %>
+<% const list = (heading, name, rows, label, note) => { %>
+  <div class="head"><h2 class="title is-4"><%= heading %></h2><a class="button is-link" href="/admin/<%= name %>/new?course=<%= id %>">Нэмэх</a></div>
+  <% if (rows.length) { %><ul class="rows"><% for (const x of rows) { %><li><a href="/admin/<%= name %>/<%= x.id %>"><%= label(x) %></a><span class="meta"><%= note(x) %></span></li><% } %></ul><% } else { %><p>Одоогоор алга.</p><% } %>
+<% }; if (locals.lessons) { %>
+<div class="box">
+  <% list('Хичээлүүд', 'lessons', locals.lessons, (x) => `${x.position}. ${x.title}`, (x) => `${x.minutes} мин`); %>
+  <% list('Шууд хичээл', 'live_sessions', live, (x) => x.title, (x) => fmtDateTime(x.starts_at)); %>
+  <% list('Шалгалтын асуулт', 'questions', questions, (x) => `${x.position}. ${x.text}`, () => ''); %>
+</div>
+<% } %>
+<form class="box" method="post" action="/admin/<%= def.name %><%= id ? '/' + id : '' %>" enctype="multipart/form-data">
+  <% if (course) { %><input type="hidden" name="course_id" value="<%= course.id %>"><% } %>
+  <% for (const f of def.fields) { const val = v[f.name], req = f.required ? 'required' : ''; %>
+  <div class="field">
+    <% if (f.type === 'checkbox') { %>
+    <label class="checkbox"><input type="checkbox" name="<%= f.name %>" value="1" <%= val ? 'checked' : '' %>> <b><%= f.label %></b></label>
+    <% } else { %>
+    <label class="label" for="<%= f.name %>"><%= f.label %><% if (!f.required) { %> <span class="meta">(заавал биш)</span><% } %></label>
+    <% if (['textarea', 'markdown', 'options'].includes(f.type)) { %>
+    <textarea class="textarea" id="<%= f.name %>" name="<%= f.name %>" rows="<%= f.type === 'markdown' ? 14 : f.type === 'options' ? 5 : 3 %>" <%= f.max ? `maxlength=${f.max}` : '' %> <%= req %>><%= val %></textarea>
+    <% } else if (f.type === 'select') { %>
+    <div class="select"><select id="<%= f.name %>" name="<%= f.name %>"><% for (const o of f.options) { %><option <%= o === val ? 'selected' : '' %>><%= o %></option><% } %></select></div>
+    <% } else if (f.type === 'image') { %>
+    <% if (val) { %><img class="thumb" src="<%= val %>" alt="Одоогийн зураг"><label class="checkbox"><input type="checkbox" name="cover_remove" value="1"> Зургийг хасах</label><% } %>
+    <input class="input" type="file" id="<%= f.name %>" name="cover_file" accept=".jpg,.jpeg,.png,.webp"><p class="help">JPG, PNG, WebP. 16:10 харьцаатай бол тохиромжтой.</p>
+    <% } else if (f.type === 'video') { %>
+    <input class="input" id="<%= f.name %>" name="<%= f.name %>" value="<%= val %>" placeholder="https://www.youtube.com/watch?v=...">
+    <input class="input" type="file" name="video_file" accept="video/mp4,video/webm" aria-label="Видео файл">
+    <% } else { %>
+    <input class="input" id="<%= f.name %>" name="<%= f.name %>" value="<%= val %>" type="<%= { number: 'number', datetime: 'datetime-local', url: 'url' }[f.type] || 'text' %>" <% if (f.type === 'number') { %>min="<%= f.min ?? 0 %>" <%= f.max ? `max=${f.max}` : '' %><% } %> <% if (f.suggest) { %>list="suggest"<% } %> <%= req %>>
+    <% } %>
+    <% if (f.help) { %><p class="help"><%= f.help %></p><% } %>
+    <% } %>
+  </div>
+  <% } %>
+  <datalist id="suggest"><% for (const s of suggest) { %><option value="<%= s %>"></option><% } %></datalist>
+  <button class="button is-primary is-medium">Хадгалах</button>
+</form>
+<% if (id) { %><form method="post" action="/admin/<%= def.name %>/<%= id %>/delete" data-confirm="<%= def.name === 'courses' ? 'Сургалтыг устгавал хичээл, суралцагчдын явц, олгосон гэрчилгээ хамт устана. Устгах уу?' : 'Бүрмөсөн устгах уу?' %>"><button class="button is-danger is-outlined">Устгах</button></form><% } %>
+<%- include('../partials/admin-bottom') %>

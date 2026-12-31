@@ -1,0 +1,9 @@
+<% if (pages > 1) { const link = (n) => base + '?' + new URLSearchParams({ ...(cat && { cat }), ...(q && { q }), page: n }); %>
+<nav class="pagination is-centered" aria-label="Хуудаслалт">
+  <% if (page > 1) { %><a class="pagination-previous" href="<%= link(page - 1) %>">Өмнөх</a><% } %>
+  <% if (page < pages) { %><a class="pagination-next" href="<%= link(page + 1) %>">Дараах</a><% } %>
+  <ul class="pagination-list">
+    <% for (let n = 1; n <= pages; n++) { %><li><a class="pagination-link<%= n === page ? ' is-current' : '' %>" href="<%= link(n) %>" aria-label="<%= n %>-р хуудас"><%= n %></a></li><% } %>
+  </ul>
+</nav>
+<% } %>

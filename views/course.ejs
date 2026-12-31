@@ -1,0 +1,53 @@
+<%- include('partials/top') %>
+<section class="band deep"><div class="container columns is-variable is-8 is-vcentered">
+  <div class="column is-7">
+    <% if (!course.published) { %><p class="notification is-warning">Ноорог. Зөвхөн админд харагдаж байна.</p><% } %>
+    <h1 class="title is-1"><%= course.title %></h1>
+    <p class="lead"><%= course.summary %></p>
+    <% if (!enrolled) { %>
+      <form method="post" action="/courses/<%= course.slug %>/enroll"><button class="button is-primary is-medium"><%= user ? 'Сургалтад элсэх' : 'Бүртгүүлж элсэх' %></button></form>
+      <% if (!user) { %><p class="under">Бүртгэлтэй юу? <a href="/login?next=/courses/<%= course.slug %>">Нэвтрэх</a></p><% } %>
+    <% } else { %>
+      <div class="buttons">
+        <% if (enrolled.cert_code) { %><a class="button is-primary is-medium" href="/certificate/<%= enrolled.cert_code %>">Гэрчилгээ үзэх</a><% } %>
+        <% if (next) { const all = lessons.every((l) => l.done); %>
+          <% if (all && quizCount && !enrolled.cert_code) { %><a class="button is-primary is-medium" href="/learn/<%= course.slug %>/quiz">Шалгалт өгөх</a>
+          <% } else { %><a class="button is-medium <%= enrolled.cert_code ? 'is-ghosted' : 'is-primary' %>" href="/learn/<%= course.slug %>/<%= next.id %>"><%= all ? 'Хичээлээ давтах' : lessons.some((l) => l.done) ? 'Үргэлжлүүлэх' : 'Хичээлээ эхлэх' %></a><% } %>
+        <% } %>
+      </div>
+    <% } %>
+  </div>
+  <div class="column"><img class="cover" src="<%= course.cover || '/img/cover-laptop.svg' %>" alt=""></div>
+</div></section>
+<section class="band"><div class="container columns is-variable is-8">
+  <div class="column is-7">
+    <div class="content is-medium"><%- markdown(course.body) %></div>
+    <h2 class="title is-3">Хөтөлбөр</h2>
+    <ol class="syllabus">
+      <% for (const l of lessons) { %>
+      <li><span class="dot<%= l.done ? ' is-done' : '' %>"></span><span><% if (enrolled) { %><a href="/learn/<%= course.slug %>/<%= l.id %>"><%= l.title %></a><% } else { %><%= l.title %><% } %></span><span class="meta"><%= l.minutes %> мин</span></li>
+      <% } %>
+      <% if (quizCount) { %><li><span class="dot<%= enrolled && enrolled.quiz_score >= course.pass_score ? ' is-done' : '' %>"></span><span>Төгсөлтийн шалгалт</span><span class="meta"><%= quizCount %> асуулт</span></li><% } %>
+    </ol>
+  </div>
+  <div class="column">
+    <div class="box facts">
+      <dl>
+        <dt>Түвшин</dt><dd><%= course.level %></dd>
+        <% if (course.instructor) { %><dt>Багш</dt><dd><%= course.instructor %></dd><% } %>
+        <dt>Нийт хугацаа</dt><dd><%= lessons.reduce((s, l) => s + l.minutes, 0) %> минут</dd>
+        <% if (quizCount) { %><dt>Тэнцэх оноо</dt><dd><%= course.pass_score %>%</dd><% } %>
+      </dl>
+    </div>
+    <% if (live.length) { %>
+    <div class="box facts">
+      <h2 class="title is-5">Шууд хичээл</h2>
+      <% for (const s of live) { %>
+      <p><b><%= s.title %></b><br><%= fmtDateTime(s.starts_at) %>, <%= s.minutes %> минут</p>
+      <% if (enrolled) { %><a class="button is-link" href="<%= s.url %>" target="_blank" rel="noopener">Хичээлд нэгдэх</a><% } else { %><p class="meta">Элссэний дараа нэгдэх холбоос энд гарна.</p><% } %>
+      <% } %>
+    </div>
+    <% } %>
+  </div>
+</div></section>
+<%- include('partials/bottom') %>

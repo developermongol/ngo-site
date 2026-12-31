@@ -1,0 +1,12 @@
+<%- include('../partials/admin-top') %>
+<div class="head"><h1 class="title is-2"><%= def.title %></h1><a class="button is-primary" href="/admin/<%= def.name %>/new"><%= def.one %> нэмэх</a></div>
+<div class="table-container"><table class="table is-fullwidth is-hoverable">
+  <thead><tr><th>Гарчиг</th><th>Төлөв</th><th>Огноо</th><th></th></tr></thead>
+  <tbody><% for (const x of items) { %><tr>
+    <td><a href="/admin/<%= def.name %>/<%= x.id %>"><%= x.title %></a></td>
+    <td><span class="tag <%= x.published ? 'is-success' : 'is-warning' %>"><%= x.published ? 'Нийтэлсэн' : 'Ноорог' %></span></td>
+    <td><%= fmtDate(x.created_at) %></td><td><a href="<%= def.view + x.slug %>">Сайтад үзэх</a></td>
+  </tr><% } %></tbody>
+</table></div>
+<% if (!items.length) { %><p>Одоогоор хоосон байна. Эхнийхээ нэмнэ үү.</p><% } %>
+<%- include('../partials/admin-bottom') %>

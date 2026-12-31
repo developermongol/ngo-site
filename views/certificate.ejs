@@ -1,0 +1,18 @@
+<%- include('partials/top') %>
+<section class="band mist"><div class="container medium">
+  <div class="cert">
+    <img src="/img/logo.svg" alt="" width="60" height="68">
+    <p class="cert-org"><%= site.org_name %></p>
+    <h1>Гэрчилгээ</h1>
+    <p class="cert-name"><%= cert.cert_name %></p>
+    <p>«<%= cert.title %>» <%= cert.minutes %> минутын зайн сургалтыг амжилттай дүүргэсэн тул энэхүү гэрчилгээг олгов.</p>
+    <div class="cert-foot">
+      <span><%= fmtDate(cert.completed_at) %></span>
+      <% if (cert.instructor) { %><span>Багш: <%= cert.instructor %></span><% } %>
+      <span>Дугаар: <%= cert.cert_code %></span>
+    </div>
+  </div>
+  <p class="no-print">Энэ хуудасны хаягаар орж гэрчилгээний хүчинтэй эсэхийг хэн ч шалгаж болно.</p>
+  <button class="button is-primary is-medium no-print" type="button" data-print>Хэвлэх, PDF хадгалах</button>
+</div></section>
+<%- include('partials/bottom') %>

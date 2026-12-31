@@ -1,0 +1,12 @@
+<form class="filters" method="get" action="<%= base %>" role="search">
+  <% if (cat) { %><input type="hidden" name="cat" value="<%= cat %>"><% } %>
+  <div class="field has-addons">
+    <div class="control is-expanded"><input class="input" id="q" type="search" name="q" value="<%= q %>" placeholder="Хайх үгээ бичнэ үү" aria-label="Хайлт"></div>
+    <div class="control"><button class="button is-link">Хайх</button></div>
+  </div>
+  <div class="buttons">
+    <% const link = (c) => { const s = new URLSearchParams({ ...(c && { cat: c }), ...(q && { q }) }).toString(); return base + (s ? '?' + s : ''); }; %>
+    <a class="button<%= cat ? '' : ' is-link' %>" href="<%= link('') %>">Бүгд</a>
+    <% for (const c of cats) { %><a class="button<%= c === cat ? ' is-link' : '' %>" href="<%= link(c) %>"><%= c %></a><% } %>
+  </div>
+</form>

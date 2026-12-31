@@ -1,0 +1,20 @@
+<%- include('partials/top') %>
+<section class="band"><div class="container">
+  <h1 class="title is-1">Миний сургалт</h1>
+  <% for (const s of live) { %>
+  <div class="live strip"><div><b><%= s.title %></b><br><%= fmtDateTime(s.starts_at) %>, <%= s.course %></div><a class="button is-white" href="<%= s.url %>" target="_blank" rel="noopener">Шууд хичээлд нэгдэх</a></div>
+  <% } %>
+  <% for (const c of courses) { %>
+  <article class="enrolled">
+    <img src="<%= c.cover || '/img/cover-laptop.svg' %>" alt="">
+    <div>
+      <h2 class="title is-4"><a href="/courses/<%= c.slug %>"><%= c.title %></a></h2>
+      <progress class="progress is-success" value="<%= c.done %>" max="<%= c.lessons || 1 %>" aria-label="Явц"></progress>
+      <p class="meta"><%= c.lessons %> хичээлээс <%= c.done %> үзсэн<%= c.completed_at ? `, ${fmtDate(c.completed_at)} төгссөн` : '' %></p>
+    </div>
+    <% if (c.cert_code) { %><a class="button is-success" href="/certificate/<%= c.cert_code %>">Гэрчилгээ</a><% } else { %><a class="button is-primary" href="/courses/<%= c.slug %>">Үргэлжлүүлэх</a><% } %>
+  </article>
+  <% } %>
+  <% if (!courses.length) { %><p class="lead">Та одоогоор сургалтад элсээгүй байна.</p><a class="button is-primary is-medium" href="/courses">Сургалт сонгох</a><% } %>
+</div></section>
+<%- include('partials/bottom') %>

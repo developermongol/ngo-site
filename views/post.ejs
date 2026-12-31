@@ -1,0 +1,14 @@
+<%- include('partials/top') %>
+<article class="band"><div class="container narrow">
+  <% if (!item.published) { %><p class="notification is-warning">Ноорог. Зөвхөн админд харагдаж байна.</p><% } %>
+  <p class="meta"><a href="/blog?cat=<%= encodeURIComponent(item.category) %>"><%= item.category %></a></p>
+  <h1 class="title is-1"><%= item.title %></h1>
+  <p class="meta"><%= [item.author, fmtDate(item.created_at)].filter(Boolean).join(', ') %></p>
+  <% if (item.cover) { %><img class="cover" src="<%= item.cover %>" alt=""><% } %>
+  <div class="content is-medium"><%- markdown(item.body) %></div>
+</div></article>
+<% if (more.length) { %><section class="band mist"><div class="container">
+  <h2 class="title is-3">Бусад нийтлэл</h2>
+  <div class="columns is-multiline"><% for (const p of more) { %><%- include('partials/post-card', { p }) %><% } %></div>
+</div></section><% } %>
+<%- include('partials/bottom') %>

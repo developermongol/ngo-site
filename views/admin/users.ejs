@@ -1,0 +1,15 @@
+<%- include('../partials/admin-top') %>
+<h1 class="title is-2">Хэрэглэгч</h1>
+<% if (reset) { %><div class="notification is-warning" role="status"><b><%= reset.name %></b>-д өгөх түр нууц үг: <code><%= reset.password %></code><br>Энэ нь дахин харагдахгүй. Нэвтэрсний дараа солихыг сануулаарай.</div><% } %>
+<div class="table-container"><table class="table is-fullwidth">
+  <thead><tr><th>Нэр</th><th>Имэйл</th><th>Эрх</th><th>Сургалт</th><th>Үйлдэл</th></tr></thead>
+  <tbody><% for (const u of users) { %><tr>
+    <td><%= u.name %></td><td><%= u.email %></td><td><%= u.role === 'admin' ? 'Админ' : 'Суралцагч' %></td><td><%= u.n %></td>
+    <td><% if (u.id === user.id) { %>Та<% } else { %><div class="buttons are-small">
+      <form method="post" action="/admin/users/<%= u.id %>/reset" data-confirm="<%= u.name %>-ийн нууц үгийг шинэчлэх үү?"><button class="button">Нууц үг шинэчлэх</button></form>
+      <form method="post" action="/admin/users/<%= u.id %>/role" data-confirm="<%= u.name %>-ийн эрхийг өөрчлөх үү?"><button class="button"><%= u.role === 'admin' ? 'Админ эрх хасах' : 'Админ болгох' %></button></form>
+      <form method="post" action="/admin/users/<%= u.id %>/delete" data-confirm="<%= u.name %>-ийн бүртгэл, явц, гэрчилгээг бүрмөсөн устгах уу?"><button class="button is-danger is-outlined">Устгах</button></form>
+    </div><% } %></td>
+  </tr><% } %></tbody>
+</table></div>
+<%- include('../partials/admin-bottom') %>

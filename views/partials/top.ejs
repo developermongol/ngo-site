@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="mn" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title ? `${title} | ${site.org_name}` : site.org_name %></title>
+  <meta name="description" content="<%= description || site.tagline %>">
+  <meta property="og:title" content="<%= title || site.org_name %>">
+  <meta property="og:description" content="<%= description || site.tagline %>">
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/geologica/wght.css">
+  <link rel="stylesheet" href="/vendor/golos/index.css">
+  <link rel="stylesheet" href="/vendor/bulma/bulma.min.css">
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Үндсэн агуулга руу</a>
+<nav class="navbar" aria-label="Үндсэн цэс">
+  <div class="container">
+    <div class="navbar-brand">
+      <a class="navbar-item brand" href="/"><img src="/img/logo.svg" alt="" width="30" height="34"><span><%= site.org_name %></span></a>
+      <button class="navbar-burger" type="button" aria-label="Цэс нээх" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span><span></span></button>
+    </div>
+    <div class="navbar-menu" id="menu">
+      <div class="navbar-start">
+        <% for (const [href, label] of [['/courses', 'Сургалт'], ['/videos', 'Видео'], ['/blog', 'Блог'], ['/about', 'Бидний тухай'], ['/contact', 'Холбоо барих']]) { const on = path.startsWith(href) || (href === '/courses' && path.startsWith('/learn')); %>
+        <a class="navbar-item<%= on ? ' is-current' : '' %>" href="<%= href %>"<% if (on) { %> aria-current="page"<% } %>><%= label %></a>
+        <% } %>
+      </div>
+      <div class="navbar-end">
+        <% if (user) { %>
+          <% if (user.role === 'admin') { %><a class="navbar-item" href="/admin">Админ</a><% } %>
+          <a class="navbar-item" href="/dashboard">Миний сургалт</a>
+          <a class="navbar-item" href="/account"><%= user.name %></a>
+          <form class="navbar-item" method="post" action="/logout"><button class="button is-light">Гарах</button></form>
+        <% } else { %>
+          <a class="navbar-item" href="/login">Нэвтрэх</a>
+          <div class="navbar-item"><a class="button is-primary" href="/register">Бүртгүүлэх</a></div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</nav>
+<main id="main">

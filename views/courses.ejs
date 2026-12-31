@@ -1,0 +1,8 @@
+<%- include('partials/top') %>
+<section class="band"><div class="container">
+  <h1 class="title is-1">Зайн сургалт</h1>
+  <p class="lead">Интернэттэй газраас хүссэн цагтаа үзэж, шалгалт өгөөд гэрчилгээгээ аваарай.</p>
+  <div class="columns is-multiline"><% for (const c of courses) { %><%- include('partials/course-card', { c }) %><% } %></div>
+  <% if (!courses.length) { %><p>Одоогоор нээлттэй сургалт алга. Удахгүй нэмэгдэнэ.</p><% } %>
+</div></section>
+<%- include('partials/bottom') %>

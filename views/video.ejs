@@ -1,0 +1,15 @@
+<%- include('partials/top') %>
+<section class="band deep"><div class="container medium">
+  <%- include('partials/player', { src: item.video, poster: item.cover, name: item.title }) %>
+</div></section>
+<section class="band"><div class="container medium">
+  <% if (!item.published) { %><p class="notification is-warning">Ноорог. Зөвхөн админд харагдаж байна.</p><% } %>
+  <h1 class="title is-2"><%= item.title %></h1>
+  <p class="meta"><a href="/videos?cat=<%= encodeURIComponent(item.category) %>"><%= item.category %></a>, <%= [item.duration, fmtDate(item.created_at)].filter(Boolean).join(', ') %></p>
+  <p class="desc"><%= item.description %></p>
+</div></section>
+<% if (more.length) { %><section class="band mist"><div class="container">
+  <h2 class="title is-3">Бусад видео</h2>
+  <div class="columns is-multiline"><% for (const v of more) { %><%- include('partials/video-card', { v }) %><% } %></div>
+</div></section><% } %>
+<%- include('partials/bottom') %>

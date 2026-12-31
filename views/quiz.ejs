@@ -1,0 +1,32 @@
+<%- include('partials/top') %>
+<section class="band"><div class="container columns is-variable is-6 learn">
+  <div class="column is-one-quarter-desktop is-one-third-tablet side"><%- include('partials/lesson-menu') %></div>
+  <div class="column">
+    <h1 class="title is-2">Төгсөлтийн шалгалт</h1>
+    <% if (locked) { %>
+      <p class="notification is-warning">Бүх хичээлээ үзэж дууссаны дараа шалгалт нээгдэнэ.</p>
+      <a class="button is-link" href="/learn/<%= course.slug %>/<%= lessons.find((l) => !l.done).id %>">Дараагийн хичээл рүү</a>
+    <% } else { %>
+      <% if (result) { %>
+      <div class="notification <%= result.passed ? 'is-success' : 'is-warning' %>" role="status">
+        <p class="score"><%= result.score %>%</p>
+        <p><%= questions.length %> асуултаас <%= result.correct %>-д зөв хариуллаа. <%= result.passed ? 'Та тэнцлээ!' : `Тэнцэхэд ${course.pass_score}% шаардлагатай. Буруу хариулсан асуултаа доороос харж, дахин оролдоорой.` %></p>
+        <% if (result.passed && e.cert_code) { %><a class="button is-white" href="/certificate/<%= e.cert_code %>">Гэрчилгээгээ авах</a><% } %>
+      </div>
+      <% } else { %><p class="lead"><%= questions.length %> асуулттай, тэнцэх оноо <%= course.pass_score %>%. Хэдэн ч удаа өгч болох ба хамгийн өндөр оноо хадгалагдана.<% if (e.quiz_score !== null) { %> Таны өндөр оноо <%= e.quiz_score %>%.<% } %></p><% } %>
+      <form method="post">
+        <% questions.forEach((q, n) => { const bad = result && result.picked[q.id] !== String(q.answer); %>
+        <fieldset class="question<%= bad ? ' is-wrong' : '' %>">
+          <legend><%= n + 1 %>. <%= q.text %></legend>
+          <% if (bad) { %><p class="help is-danger">Буруу хариулсан</p><% } %>
+          <% q.options.forEach((o, i) => { %>
+          <label class="option"><input type="radio" name="q<%= q.id %>" value="<%= i %>" required<% if (result && result.picked[q.id] === String(i)) { %> checked<% } %>> <span><%= o %></span></label>
+          <% }) %>
+        </fieldset>
+        <% }) %>
+        <button class="button is-primary is-medium"><%= result ? 'Дахин илгээх' : 'Хариултаа илгээх' %></button>
+      </form>
+    <% } %>
+  </div>
+</div></section>
+<%- include('partials/bottom') %>

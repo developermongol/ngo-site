@@ -1,0 +1,32 @@
+<%- include('partials/top') %>
+<section class="band"><div class="container columns is-variable is-6 learn">
+  <div class="column is-one-quarter-desktop is-one-third-tablet side"><%- include('partials/lesson-menu') %></div>
+  <div class="column">
+    <h1 class="title is-2"><%= lesson.title %></h1>
+    <%- include('partials/player', { src: lesson.video, poster: '', name: lesson.title }) %>
+    <div class="content is-medium"><%- markdown(lesson.body) %></div>
+    <div class="lesson-nav">
+      <% if (prev) { %><a class="button is-medium" href="/learn/<%= course.slug %>/<%= prev.id %>">Өмнөх</a><% } %>
+      <% if (!lesson.done) { %>
+      <form method="post" action="/learn/<%= course.slug %>/<%= lesson.id %>/complete"><button class="button is-primary is-medium">Үзэж дууслаа, <%= next ? 'дараагийн хичээл' : 'үргэлжлүүлэх' %></button></form>
+      <% } else if (next) { %><a class="button is-link is-medium" href="/learn/<%= course.slug %>/<%= next.id %>">Дараагийн хичээл</a>
+      <% } else if (hasQuiz && !e.cert_code) { %><a class="button is-link is-medium" href="/learn/<%= course.slug %>/quiz">Шалгалт руу</a><% } %>
+    </div>
+    <section id="questions">
+      <h2 class="title is-4">Асуулт, хариулт</h2>
+      <% for (const m of comments) { %>
+      <article class="comment">
+        <p><b><%= m.name %></b><% if (m.role === 'admin') { %> <span class="tag is-link">Багш</span><% } %> <span class="meta"><%= fmtDate(m.created_at) %></span></p>
+        <p class="desc"><%= m.body %></p>
+        <% if (m.user_id === user.id || user.role === 'admin') { %><form method="post" action="/learn/<%= course.slug %>/<%= lesson.id %>/comments/<%= m.id %>/delete" data-confirm="Энэ бичлэгийг устгах уу?"><button class="linkish">Устгах</button></form><% } %>
+      </article>
+      <% } %>
+      <% if (!comments.length) { %><p>Одоогоор асуулт алга. Ойлгоогүй зүйлээ эхлээд асуугаарай.</p><% } %>
+      <form method="post" action="/learn/<%= course.slug %>/<%= lesson.id %>/comments">
+        <div class="field"><label class="label" for="comment">Асуулт эсвэл хариултаа бичих</label><textarea class="textarea" id="comment" name="body" rows="3" maxlength="2000" required></textarea></div>
+        <button class="button is-link">Илгээх</button>
+      </form>
+    </section>
+  </div>
+</div></section>
+<%- include('partials/bottom') %>

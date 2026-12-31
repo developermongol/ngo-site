@@ -1,0 +1,15 @@
+<aside class="menu lesson-menu">
+  <p class="menu-course"><a href="/courses/<%= course.slug %>"><%= course.title %></a></p>
+  <% const done = lessons.filter((l) => l.done).length; %>
+  <progress class="progress is-success is-small" value="<%= done %>" max="<%= lessons.length %>" aria-label="Явц"></progress>
+  <p class="meta"><%= lessons.length %> хичээлээс <%= done %> үзсэн</p>
+  <ul class="menu-list">
+    <% for (const l of lessons) { %>
+    <li><a class="<%= l.id === current ? 'is-active' : '' %>" href="/learn/<%= course.slug %>/<%= l.id %>"<% if (l.id === current) { %> aria-current="page"<% } %>><span class="dot<%= l.done ? ' is-done' : '' %>"></span><span><%= l.title %><% if (l.done) { %><span class="is-sr-only"> (үзсэн)</span><% } %></span></a></li>
+    <% } %>
+    <% if (hasQuiz) { const ok = e.quiz_score !== null && e.quiz_score >= course.pass_score; %>
+    <li><a class="<%= current === 'quiz' ? 'is-active' : '' %>" href="/learn/<%= course.slug %>/quiz"><span class="dot<%= ok ? ' is-done' : '' %>"></span><span>Төгсөлтийн шалгалт</span></a></li>
+    <% } %>
+  </ul>
+  <% if (e.cert_code) { %><a class="button is-success is-fullwidth" href="/certificate/<%= e.cert_code %>">Гэрчилгээ үзэх</a><% } %>
+</aside>

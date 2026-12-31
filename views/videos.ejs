@@ -1,0 +1,9 @@
+<%- include('partials/top') %>
+<section class="band"><div class="container">
+  <h1 class="title is-1">Видео</h1>
+  <%- include('partials/filters', { base: '/videos' }) %>
+  <div class="columns is-multiline"><% for (const v of items) { %><%- include('partials/video-card', { v }) %><% } %></div>
+  <% if (!items.length) { %><p>Тохирох видео олдсонгүй. <a href="/videos">Бүх видеог үзэх</a></p><% } %>
+  <%- include('partials/pages', { base: '/videos' }) %>
+</div></section>
+<%- include('partials/bottom') %>

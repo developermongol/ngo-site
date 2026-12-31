@@ -1,0 +1,27 @@
+</main>
+<footer class="foot">
+  <div class="container columns">
+    <div class="column is-6">
+      <p class="foot-name"><%= site.org_name %></p>
+      <p><%= site.tagline %></p>
+      <% if (site.notice) { %><p class="notice"><%= site.notice %></p><% } %>
+    </div>
+    <div class="column">
+      <ul>
+        <li><a href="/courses">Сургалт</a></li><li><a href="/videos">Видео</a></li>
+        <li><a href="/blog">Блог</a></li><li><a href="/about">Бидний тухай</a></li>
+      </ul>
+    </div>
+    <div class="column">
+      <ul>
+        <% if (site.phone) { %><li><a href="tel:<%= site.phone.replace(/[^+\d]/g, '') %>"><%= site.phone %></a></li><% } %>
+        <% if (site.email) { %><li><a href="mailto:<%= site.email %>"><%= site.email %></a></li><% } %>
+        <% if (site.address) { %><li><%= site.address %></li><% } %>
+        <% if (site.facebook) { %><li><a href="<%= site.facebook %>" rel="noopener">Facebook</a></li><% } %>
+        <% if (site.youtube) { %><li><a href="<%= site.youtube %>" rel="noopener">YouTube</a></li><% } %>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<%- include('top') %>
+<section class="band admin"><div class="container columns is-variable is-6">
+<div class="column is-one-fifth-desktop is-one-quarter-tablet"><aside class="menu"><ul class="menu-list">
+  <% for (const [href, label] of [['/admin', 'Тойм'], ['/admin/posts', 'Блог'], ['/admin/videos', 'Видео'], ['/admin/courses', 'Сургалт'], ['/admin/users', 'Хэрэглэгч'], ['/admin/messages', 'Зурвас'], ['/admin/settings', 'Тохиргоо']]) {
+    const on = href === '/admin' ? path === '/' || path === '/admin' || path === '/admin/' : path.startsWith(href) || (href === '/admin/courses' && /^\/admin\/(lessons|live_sessions|questions)/.test(path)); %>
+  <li><a class="<%= on ? 'is-active' : '' %>" href="<%= href %>"><%= label %></a></li>
+  <% } %>
+</ul></aside></div>
+<div class="column">

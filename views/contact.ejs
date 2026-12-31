@@ -1,0 +1,21 @@
+<%- include('partials/top') %>
+<section class="band mist"><div class="container columns is-variable is-8">
+  <div class="column is-5">
+    <h1 class="title is-1">Холбоо барих</h1>
+    <p class="lead">Хамтран ажиллах санал, сургалтын хүсэлт, асуултаа үлдээгээрэй.</p>
+    <dl class="contact">
+      <% if (site.phone) { %><dt>Утас</dt><dd><a href="tel:<%= site.phone.replace(/[^+\d]/g, '') %>"><%= site.phone %></a></dd><% } %>
+      <% if (site.email) { %><dt>Имэйл</dt><dd><a href="mailto:<%= site.email %>"><%= site.email %></a></dd><% } %>
+      <% if (site.address) { %><dt>Хаяг</dt><dd><%= site.address %></dd><% } %>
+    </dl>
+  </div>
+  <div class="column"><form class="box" method="post" action="/contact">
+    <% if (sent) { %><p class="notification is-success" role="status">Зурвасыг хүлээн авлаа. Баярлалаа!</p><% } %>
+    <% if (error) { %><p class="notification is-danger" role="alert"><%= error %></p><% } %>
+    <div class="field"><label class="label" for="name">Нэр</label><input class="input" id="name" name="name" value="<%= v.name %>" autocomplete="name" required></div>
+    <div class="field"><label class="label" for="email">Имэйл</label><input class="input" id="email" type="email" name="email" value="<%= v.email %>" autocomplete="email" required></div>
+    <div class="field"><label class="label" for="body">Зурвас</label><textarea class="textarea" id="body" name="body" rows="6" maxlength="5000" required><%= v.body %></textarea></div>
+    <button class="button is-primary is-medium">Илгээх</button>
+  </form></div>
+</div></section>
+<%- include('partials/bottom') %>
